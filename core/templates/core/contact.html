@@ -5,49 +5,243 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Contact Me | SAAD.DEV</title>
+    <meta name="description" content="Get in touch with Saad, a Python Django developer, for web development and business management solutions.">
+
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #080d19;
+            color: #e2e8f0;
+            font-family: 'Poppins', Arial, sans-serif;
+        }
+
+        .contact-section {
+            min-height: 100vh;
+            padding: 90px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background:
+                radial-gradient(circle at 15% 20%, rgba(34,197,94,.10), transparent 30%),
+                radial-gradient(circle at 85% 80%, rgba(59,130,246,.10), transparent 30%),
+                #080d19;
+        }
+
+        .contact-container {
+            width: 100%;
+            max-width: 650px;
+            text-align: center;
+        }
+
+        .green {
+            color: #22c55e;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            margin-bottom: 12px;
+        }
+
+        .contact-container h2 {
+            font-size: clamp(35px, 6vw, 52px);
+            font-weight: 800;
+            margin: 0 0 15px;
+            color: #fff;
+        }
+
+        .contact-container h2 span {
+            color: #22c55e;
+        }
+
+        .contact-description {
+            color: #94a3b8;
+            line-height: 1.8;
+            margin-bottom: 35px;
+        }
+
+        .info-card {
+            padding: 35px;
+            background: rgba(15, 23, 42, .88);
+            border: 1px solid rgba(148, 163, 184, .15);
+            border-radius: 22px;
+            text-align: left;
+            box-shadow: 0 20px 60px rgba(0,0,0,.35);
+            backdrop-filter: blur(12px);
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #cbd5e1;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px 17px;
+            background: #080d19;
+            border: 1px solid #263449;
+            border-radius: 11px;
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+            transition: .3s ease;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #22c55e;
+            box-shadow: 0 0 0 3px rgba(34,197,94,.12);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 140px;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #64748b;
+        }
+
+        .error-message {
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            background: rgba(248,113,113,.10);
+            border: 1px solid rgba(248,113,113,.3);
+            border-radius: 9px;
+            color: #f87171;
+        }
+
+        .btn {
+            width: 100%;
+            display: block;
+            padding: 15px;
+            border: none;
+            border-radius: 11px;
+            background: #22c55e;
+            color: #07120b;
+            font-size: 15px;
+            font-weight: 800;
+            text-align: center;
+            cursor: pointer;
+            transition: .3s ease;
+        }
+
+        .btn:hover {
+            background: #16a34a;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(34,197,94,.2);
+        }
+
+        .whatsapp-note {
+            color: #94a3b8;
+            font-size: 13px;
+            line-height: 1.7;
+            text-align: center;
+            margin: 22px 0;
+        }
+
+        .btn-outline {
+            display: block;
+            padding: 13px;
+            border: 1px solid #334155;
+            border-radius: 11px;
+            color: #cbd5e1;
+            text-decoration: none;
+            text-align: center;
+            font-weight: 600;
+            transition: .3s ease;
+        }
+
+        .btn-outline:hover {
+            border-color: #22c55e;
+            color: #22c55e;
+        }
+
+        @media (max-width: 600px) {
+            .contact-section {
+                padding: 65px 16px;
+            }
+
+            .info-card {
+                padding: 23px 18px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-<section class="section">
-    <p class="green">GET IN TOUCH</p>
-    <h2>Contact <span>Me</span></h2>
+<section class="contact-section">
+    <div class="contact-container">
 
-    <div class="info-card" style="max-width:550px;margin:30px auto;text-align:left;">
+        <p class="green">GET IN TOUCH</p>
 
-        {% if error %}
-            <p style="color:#f87171;">{{ error }}</p>
-        {% endif %}
+        <h2>Contact <span>Me</span></h2>
 
-        <form method="POST">
-            {% csrf_token %}
-
-            <p style="margin:15px 0;">
-                <label>Your Name</label>
-                <input type="text" name="name" placeholder="Enter your name" required>
-            </p>
-
-            <p style="margin:15px 0;">
-                <label>Your Email</label>
-                <input type="email" name="email" placeholder="Enter your email" required>
-            </p>
-
-            <p style="margin:15px 0;">
-                <label>Your Message</label>
-                <textarea name="message" rows="5" placeholder="Write your message..." required></textarea>
-            </p>
-
-            <button type="submit" class="btn">
-                Send via WhatsApp
-            </button>
-        </form>
-
-        <p style="color:#94a3b8;margin-top:20px;">
-            Your WhatsApp will open with your message ready to send.
+        <p class="contact-description">
+            Have a project in mind or need a professional website?
+            Send me a message. Let's discuss your ideas.
         </p>
 
-        <a href="/" class="btn-outline">Back to Home</a>
+        <div class="info-card">
+
+            {% if error %}
+                <div class="error-message">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label>Your Name</label>
+                    <input type="text" name="name"
+                           placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Your Email</label>
+                    <input type="email" name="email"
+                           placeholder="Enter your email address" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Your Message</label>
+                    <textarea name="message" rows="5"
+                              placeholder="Write your message here..."
+                              required></textarea>
+                </div>
+
+                <button type="submit" class="btn">
+                    Send via WhatsApp →
+                </button>
+            </form>
+
+            <p class="whatsapp-note">
+                Your WhatsApp will open with your message ready to send.
+            </p>
+
+            <a href="/" class="btn-outline">
+                ← Back to Home
+            </a>
+
+        </div>
     </div>
 </section>
 
