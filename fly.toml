@@ -4,6 +4,17 @@ primary_region = "ams"
 [build]
   dockerfile = "Dockerfile"
 
+[env]
+  DJANGO_DEBUG = "False"
+  SQLITE_PATH = "/data/db.sqlite3"
+  MEDIA_ROOT = "/data/media"
+
+# Persistent disk: orders and uploaded images survive deploys and restarts.
+# Create it once with:  fly volumes create saad_data --region ams --size 1
+[mounts]
+  source = "saad_data"
+  destination = "/data"
+
 [http_service]
   internal_port = 8080
   force_https = true

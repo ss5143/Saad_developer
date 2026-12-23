@@ -1,41 +1,18 @@
+{% extends 'core/base.html' %}
 
-{% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Python Django Developer | Portfolio</title>
-    <meta name="description" content="Professional Python Django Developer Portfolio and Website Marketplace">
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
-    <link rel="icon" type="image/x-icon"
-      href="{% static 'images/saad_portfolio_favicon.ico' %}">
-</head>
-<body>
-
-<nav class="navbar">
-    <a href="#home" class="logo">SAAD<span>.</span>DEV</a>
-    <div class="nav-links">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#sale">Websites For Sale</a>
-        <a href="#contact">Contact</a>
-    </div>
-    <a href="#contact" class="nav-btn">Hire Me</a>
-</nav>
+{% block content %}
 
 <section class="hero" id="home">
-    <div class="hero-content">
+    <div class="hero-content reveal">
         <p class="green">HELLO, WORLD! I'M A DEVELOPER</p>
-        <h1>Building Digital<br>Experiences With<br><span>Python & Django.</span></h1>
+        <h1>Building Digital<br>Experiences With<br><span class="gradient-text">Python &amp; Django.</span></h1>
         <p class="description">
             I develop modern websites, business management systems
             and professional web applications.
         </p>
         <div class="hero-buttons">
             <a href="#projects" class="btn">Explore Projects</a>
-            <a href="{% url 'contact' %}" class="btn">Contact</a>
+            <a href="{% url 'contact' %}" class="btn btn-ghost">Contact</a>
         </div>
         <div class="skills">
             <span>Python</span>
@@ -46,64 +23,102 @@
             <span>Database</span>
         </div>
     </div>
-    <div class="hero-card">
-        <div class="code-header">
-            <span>●</span><span>●</span><span>●</span>
-            <small>developer.py</small>
+
+    <div class="hero-stage reveal" aria-hidden="false">
+        <div class="cube-wrap" aria-hidden="true">
+            <div class="cube">
+                <span class="face f-front">Py</span>
+                <span class="face f-back">DB</span>
+                <span class="face f-right">Dj</span>
+                <span class="face f-left">JS</span>
+                <span class="face f-top">&lt;/&gt;</span>
+                <span class="face f-bottom">{ }</span>
+            </div>
+            <span class="orbit orbit-1"></span>
+            <span class="orbit orbit-2"></span>
         </div>
-        <pre>
-class Developer:
-    name = "Saad"
+
+        <div class="hero-card tilt" data-tilt data-tilt-max="12">
+            <div class="layer-3d code-header">
+                <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
+                <small>developer.py</small>
+            </div>
+<pre class="layer-3d"><code><span class="kw">class</span> <span class="cls">Developer</span>:
+    name = <span class="str">"Saad"</span>
     skills = [
-        "Python",
-        "Django",
-        "HTML",
-        "CSS"
+        <span class="str">"Python"</span>,
+        <span class="str">"Django"</span>,
+        <span class="str">"HTML"</span>,
+        <span class="str">"CSS"</span>
     ]
 
-    def build(self):
-        return "Amazing Websites!"
-        </pre>
-        <p class="terminal">> Ready to build your next project_</p>
+    <span class="kw">def</span> <span class="fn">build</span>(self):
+        <span class="kw">return</span> <span class="str">"Amazing Websites!"</span></code></pre>
+            <p class="terminal layer-3d">&gt; Ready to build your next project<span class="caret">_</span></p>
+            <span class="tilt-glare" aria-hidden="true"></span>
+        </div>
     </div>
 </section>
 
 <section class="section" id="about">
-    <p class="green">ABOUT ME</p>
-    <h2>Turning Ideas Into <span>Reality</span></h2>
-    <p class="section-text">
-        I am a web developer focused on building useful,
-        modern and responsive web applications using Python,
-        Django, HTML, CSS and databases.
-    </p>
+    <div class="reveal">
+        <p class="green">ABOUT ME</p>
+        <h2>Turning Ideas Into <span>Reality</span></h2>
+        <p class="section-text">
+            I am a web developer focused on building useful,
+            modern and responsive web applications using Python,
+            Django, HTML, CSS and databases.
+        </p>
+    </div>
     <div class="info-grid">
-        <div class="info-card">
-            <h3>Python</h3>
-            <p>Backend development</p>
+        <div class="info-card tilt reveal" data-tilt>
+            <div class="card-icon layer-3d" aria-hidden="true">🐍</div>
+            <h3 class="layer-3d">Python</h3>
+            <p class="layer-3d">Backend development</p>
+            <span class="tilt-glare" aria-hidden="true"></span>
         </div>
-        <div class="info-card">
-            <h3>Django</h3>
-            <p>Web applications</p>
+        <div class="info-card tilt reveal" data-tilt>
+            <div class="card-icon layer-3d" aria-hidden="true">⚙️</div>
+            <h3 class="layer-3d">Django</h3>
+            <p class="layer-3d">Web applications</p>
+            <span class="tilt-glare" aria-hidden="true"></span>
         </div>
-        <div class="info-card">
-            <h3>HTML & CSS</h3>
-            <p>Modern web design</p>
+        <div class="info-card tilt reveal" data-tilt>
+            <div class="card-icon layer-3d" aria-hidden="true">🎨</div>
+            <h3 class="layer-3d">HTML &amp; CSS</h3>
+            <p class="layer-3d">Modern web design</p>
+            <span class="tilt-glare" aria-hidden="true"></span>
         </div>
-        <div class="info-card">
-            <h3>Database</h3>
-            <p>Data management</p>
+        <div class="info-card tilt reveal" data-tilt>
+            <div class="card-icon layer-3d" aria-hidden="true">🗄️</div>
+            <h3 class="layer-3d">Database</h3>
+            <p class="layer-3d">Data management</p>
+            <span class="tilt-glare" aria-hidden="true"></span>
         </div>
     </div>
 </section>
 
 
 <section class="section" id="projects">
-    <p class="green">MY WORK</p>
-    <h2>Featured <span>Projects</span></h2>
+    <div class="reveal">
+        <p class="green">MY WORK</p>
+        <h2>Featured <span>Projects</span></h2>
+    </div>
 
-    <div class="project-card">
-        <div class="project-image">BUSINESS MANAGEMENT</div>
-        <div class="project-content">
+    <div class="project-card tilt reveal" data-tilt data-tilt-max="5">
+        <div class="project-image">
+            <div class="mock-window layer-3d" aria-hidden="true">
+                <div class="mock-bar"><i></i><i></i><i></i></div>
+                <div class="mock-body">
+                    <span class="mock-side"></span>
+                    <span class="mock-chart"><b></b><b></b><b></b><b></b><b></b></span>
+                    <span class="mock-row"></span>
+                    <span class="mock-row short"></span>
+                </div>
+            </div>
+            <strong class="layer-3d">BUSINESS MANAGEMENT</strong>
+        </div>
+        <div class="project-content layer-3d">
             <span class="tag">DJANGO PROJECT</span>
             <h3>Business Management System</h3>
             <p>
@@ -119,59 +134,67 @@ class Developer:
                 View Live Website ↗
             </a>
         </div>
+        <span class="tilt-glare" aria-hidden="true"></span>
     </div>
 </section>
 
 
 <section class="section" id="sale">
-    <p class="green">WEBSITE MARKETPLACE</p>
-    <h2>Websites For <span>Sale</span></h2>
+    <div class="reveal">
+        <p class="green">WEBSITE MARKETPLACE</p>
+        <h2>Websites For <span>Sale</span></h2>
 
-    <p class="section-text">
-        Find professional websites for your business.
-        Choose a website and contact us to purchase.
-    </p>
+        <p class="section-text">
+            Find professional websites for your business.
+            Choose a website and contact us to purchase.
+        </p>
+    </div>
 
-    <div class="info-grid">
+    <div class="sale-grid">
 
         {% for website in websites %}
 
-        <div class="info-card sale-card">
+        <article class="info-card sale-card tilt reveal" data-tilt data-tilt-max="8">
 
             {% if website.image %}
-                <img src="{{ website.image.url }}"
-                     alt="{{ website.name }}"
-                     style="width:100%; height:190px; object-fit:cover; border-radius:8px;">
+                <div class="sale-thumb layer-3d">
+                    <img src="{{ website.image.url }}"
+                         alt="{{ website.name }}"
+                         loading="lazy" decoding="async">
+                </div>
             {% endif %}
 
-            <h3>{{ website.name }}</h3>
+            <div class="sale-body layer-3d">
+                <h3>{{ website.name }}</h3>
 
-            <p>{{ website.description }}</p>
+                <p>{{ website.description }}</p>
 
-            <h3 class="price">
-                Rs. {{ website.price }}
-            </h3>
+                <h3 class="price">
+                    Rs. {{ website.price }}
+                </h3>
 
-            {% if website.demo_url %}
-                <a href="{{ website.demo_url }}"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="btn-outline">
-                    Live Demo
-                </a>
-            {% endif %}
+                <div class="sale-actions">
+                    {% if website.demo_url %}
+                        <a href="{{ website.demo_url }}"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="btn-outline">
+                            Live Demo
+                        </a>
+                    {% endif %}
 
-            <br><br>
+                    <a href="{% url 'checkout' website.pk %}" class="btn">
+                        Buy Now
+                    </a>
+                </div>
+            </div>
+            <span class="tilt-glare" aria-hidden="true"></span>
 
-            <a href="{% url 'checkout' website.pk %}" class="btn">
-                  Buy Now
-            </a>
-
-        </div>
+        </article>
 
         {% empty %}
 
-        <div class="info-card">
+        <div class="info-card empty-card reveal">
             <h3>No Websites Available</h3>
             <p>New websites will be listed here soon.</p>
         </div>
@@ -183,25 +206,23 @@ class Developer:
 
 
 <section class="section contact" id="contact">
-    <p class="green">GET IN TOUCH</p>
-    <h2>Let's Build Something <span>Great!</span></h2>
-    <p class="section-text">
-        Have a project or want to purchase a website?
-        Contact me through the links below.
-    </p>
+    <div class="contact-panel tilt reveal" data-tilt data-tilt-max="4">
+        <p class="green layer-3d">GET IN TOUCH</p>
+        <h2 class="layer-3d">Let's Build Something <span>Great!</span></h2>
+        <p class="section-text layer-3d">
+            Have a project or want to purchase a website?
+            Contact me through the links below.
+        </p>
 
-    <div class="social-links">
-        <a href="https://wa.me/923495311678">WhatsApp</a>
-        <a href="https://www.tiktok.com/@skullbreaker59">TikTok</a>
-        <a href="https://www.facebook.com/profile.php?id=61573592343532">Facebook</a>
-        <a href="https://www.youtube.com/@SaadSaad-r4q5w">YouTube</a>
+        <div class="social-links layer-3d">
+            <a href="https://wa.me/{{ WHATSAPP_NUMBER }}">WhatsApp</a>
+            <a href="https://www.tiktok.com/@skullbreaker59">TikTok</a>
+            <a href="https://www.facebook.com/profile.php?id=61573592343532">Facebook</a>
+            <a href="https://www.youtube.com/@SaadSaad-r4q5w">YouTube</a>
+        </div>
+        <p class="email layer-3d">Email: ss5944532@gmail.com</p>
+        <span class="tilt-glare" aria-hidden="true"></span>
     </div>
-    <p class="email">Email: ss5944532@gmail.com</p>
 </section>
 
-<footer>
-    <p>© 2026 SAAD.DEV | Built with Python & Django</p>
-</footer>
-
-</body>
-</html>
+{% endblock %}

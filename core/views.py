@@ -1,9 +1,15 @@
-
-from django.shortcuts import render, get_object_or_404, redirect
 from urllib.parse import quote
 
+from django.conf import settings
+from django.http import HttpResponse
+from django.shortcuts import get_object_or_404, redirect, render
+
+from .forms import ContactForm, WebsiteOrderForm
 from .models import WebsiteProduct
-from .forms import WebsiteOrderForm
+
+
+def whatsapp_link(text):
+    return f"https://wa.me/{settings.WHATSAPP_NUMBER}?text={quote(text)}"
 
 
 def home(request):
@@ -32,8 +38,6 @@ def checkout(request, pk):
             order.payment_method = 'whatsapp'
             order.save()
 
-            number = '923495311678'
-
             message = (
                 f"Website Order\n"
                 f"Website: {website.name}\n"
@@ -42,12 +46,10 @@ def checkout(request, pk):
                 f"Phone: {order.phone}\n"
                 f"Email: {order.email}"
             )
+            if order.message:
+                message += f"\nRequirements: {order.message}"
 
-            whatsapp_url = (
-                f"https://wa.me/{number}?text={quote(message)}"
-            )
-
-            return redirect(whatsapp_url)
+            return redirect(whatsapp_link(message))
 
     else:
         form = WebsiteOrderForm()
@@ -57,30 +59,25 @@ def checkout(request, pk):
         'form': form
     })
 
+
 def contact(request):
     if request.method == 'POST':
-        name = request.POST.get('name', '').strip()
-        email = request.POST.get('email', '').strip()
-        message = request.POST.get('message', '').strip()
+        form = ContactForm(request.POST)
 
-        if not name or not email or not message:
-            return render(request, 'core/contact.html', {
-                'error': 'Please fill in all fields.'
-            })
+        if form.is_valid():
+            data = form.cleaned_data
+            whatsapp_message = (
+                f"New Portfolio Contact\n"
+                f"Name: {data['name']}\n"
+                f"Email: {data['email']}\n"
+                f"Message: {data['message']}"
+            )
+            return redirect(whatsapp_link(whatsapp_message))
+    else:
+        form = ContactForm()
 
-        number = '923495311678'
+    return render(request, 'core/contact.html', {'form': form})
 
-        whatsapp_message = (
-            f"New Portfolio Contact\n"
-            f"Name: {name}\n"
-            f"Email: {email}\n"
-            f"Message: {message}"
-        )
 
-        whatsapp_url = (
-            f"https://wa.me/{number}?text={quote(whatsapp_message)}"
-        )
-
-        return redirect(whatsapp_url)
-
-    return render(request, 'core/contact.html')
+def healthz(request):
+    return HttpResponse('ok', content_type='text/plain')
